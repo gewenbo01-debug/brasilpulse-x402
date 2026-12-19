@@ -138,31 +138,69 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       version: SERVICE_VERSION,
       description:
         "Zero-API-key Brazil CNPJ KYB due diligence (BrasilAPI + ReceitaWS failover), CEP/IBGE + Mercosul NCM lookup & BCB Selic/CDI/IPCA + ISPB Pix bank directory.",
+      contact: {
+        name: "Psyverse",
+        url: PAYMENT_PORTAL,
+      },
+      "x-guidance":
+        `1. Test FREE /api/health, /api/sample/cnpj, /api/sample/cep, /api/sample/macro, or /mcp first. 2. Paid x402 routes require EIP-3009 USDC on Base (eip155:8453) to ${PAY_TO_ADDRESS} via PAYMENT-SIGNATURE ($0.001-$0.002). 3. Unlock the $19 BrasilPulse KYB & Settlement Kit ZIP via POST /api/verify-tx.`,
     },
     servers: [{ url: baseUrl }],
     paths: {
       "/api/health": {
         get: {
+          operationId: "getHealth",
           summary: "Service health and endpoint pricing",
-          responses: { 200: { description: "Healthy service status JSON" } },
+          security: [],
+          responses: { "200": { description: "Healthy service status JSON" } },
         },
       },
       "/api/sample/cnpj": {
         get: {
+          operationId: "sampleCnpj",
           summary: "Calibrated offline CNPJ KYB sample",
-          responses: { 200: { description: "Sample CNPJ due diligence payload" } },
+          security: [],
+          responses: {
+            "200": {
+              description: "Sample CNPJ due diligence payload",
+              content: { "application/json": { example: sampleCnpj } },
+            },
+          },
+        },
+      },
+      "/api/sample/cep": {
+        get: {
+          operationId: "sampleCep",
+          summary: "Calibrated offline CEP/IBGE & NCM sample",
+          security: [],
+          responses: {
+            "200": {
+              description: "Sample CEP + NCM payload",
+              content: { "application/json": { example: sampleCep } },
+            },
+          },
+        },
+      },
+      "/api/sample/macro": {
+        get: {
+          operationId: "sampleMacro",
+          summary: "Calibrated offline Selic/CDI/IPCA & ISPB banks sample",
+          security: [],
+          responses: {
+            "200": {
+              description: "Sample macro & Pix bank directory payload",
+              content: { "application/json": { example: sampleMacro } },
+            },
+          },
         },
       },
       "/api/brasil/cnpj": {
         get: {
+          operationId: "getBrasilCnpjX402",
           summary: "Brazil CNPJ corporate due diligence & KYB risk score ($0.002 Base USDC)",
           "x-payment-info": {
-            protocols: ["x402"],
-            pricingMode: "fixed",
-            priceUsd: "0.002",
-            network: "eip155:8453",
-            asset: BASE_USDC_ADDRESS,
-            payTo: PAY_TO_ADDRESS,
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.002", currency: "USD" },
           },
           parameters: [
             {
@@ -174,59 +212,53 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
             },
           ],
           responses: {
-            200: {
+            "200": {
               description: "Verified CNPJ KYB profile with risk score & SHA-256 auditReceipt",
               content: { "application/json": { example: sampleCnpj } },
             },
-            402: { description: "x402 Payment Required ($0.002 Base USDC)" },
+            "402": { description: "x402 Payment Required ($0.002 Base USDC)" },
           },
         },
       },
       "/api/brasil/cep": {
         get: {
+          operationId: "getBrasilCepX402",
           summary: "Brazil CEP postal, IBGE city code & Mercosul NCM tariff lookup ($0.001 Base USDC)",
           "x-payment-info": {
-            protocols: ["x402"],
-            pricingMode: "fixed",
-            priceUsd: "0.001",
-            network: "eip155:8453",
-            asset: BASE_USDC_ADDRESS,
-            payTo: PAY_TO_ADDRESS,
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.001", currency: "USD" },
           },
           parameters: [
             { name: "cep", in: "query", required: false, schema: { type: "string", default: DEFAULT_CEP } },
             { name: "ncm", in: "query", required: false, schema: { type: "string", default: DEFAULT_NCM } },
           ],
           responses: {
-            200: {
+            "200": {
               description: "Normalized CEP address, IBGE code, coordinates & NCM details",
               content: { "application/json": { example: sampleCep } },
             },
-            402: { description: "x402 Payment Required ($0.001 Base USDC)" },
+            "402": { description: "x402 Payment Required ($0.001 Base USDC)" },
           },
         },
       },
       "/api/brasil/macro": {
         get: {
+          operationId: "getBrasilMacroX402",
           summary: "Live Brazil Selic/CDI/IPCA rates & COMPE/ISPB bank directory ($0.002 Base USDC)",
           "x-payment-info": {
-            protocols: ["x402"],
-            pricingMode: "fixed",
-            priceUsd: "0.002",
-            network: "eip155:8453",
-            asset: BASE_USDC_ADDRESS,
-            payTo: PAY_TO_ADDRESS,
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.002", currency: "USD" },
           },
           parameters: [
             { name: "bankQuery", in: "query", required: false, schema: { type: "string", default: "" } },
             { name: "limit", in: "query", required: false, schema: { type: "integer", default: 10 } },
           ],
           responses: {
-            200: {
+            "200": {
               description: "Selic/CDI/IPCA benchmarks, daily 252d factors & matching ISPB banks",
               content: { "application/json": { example: sampleMacro } },
             },
-            402: { description: "x402 Payment Required ($0.002 Base USDC)" },
+            "402": { description: "x402 Payment Required ($0.002 Base USDC)" },
           },
         },
       },
