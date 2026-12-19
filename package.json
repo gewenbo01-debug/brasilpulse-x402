@@ -1,0 +1,28 @@
+{
+  "name": "brasilpulse-x402",
+  "version": "1.0.0",
+  "description": "Zero-API-key Brazil CNPJ corporate due diligence, CEP/IBGE + Mercosul NCM tariff lookup, and Selic/CDI/IPCA macro & ISPB bank directory via Base USDC x402 & MCP.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "brasilpulse-x402": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "brazil",
+    "cnpj",
+    "cep",
+    "brasilapi",
+    "selic",
+    "cdi",
+    "kyb",
+    "ai-agent",
+    "mcp",
+    "x402",
+    "usdc"
+  ],
+  "license": "MIT"
+}

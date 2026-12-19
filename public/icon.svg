@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#07131f"/>
+  <circle cx="32" cy="32" r="22" fill="#065f46" stroke="#34d399" stroke-width="2.5"/>
+  <polygon points="32,14 50,32 32,50 14,32" fill="#facc15"/>
+  <circle cx="32" cy="32" r="8" fill="#1d4ed8"/>
+  <text x="32" y="36" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" font-weight="800" fill="#ffffff">BR</text>
+</svg>
