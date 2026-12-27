@@ -1,5 +1,7 @@
 # BrasilPulse x402
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-brasilpulse-x402-da5a837f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-brasilpulse-x402-da5a837f)
+
 Zero-API-key Brazil CNPJ corporate due diligence (`BrasilAPI` + `ReceitaWS` failover), CEP/IBGE + Mercosul NCM customs tariff lookup (`BrasilAPI` + `ViaCEP` failover), and live Banco Central `Selic`/`CDI`/`IPCA` benchmarks + 200+ COMPE/ISPB Pix bank directory via **Base USDC x402** & **Streamable HTTP / stdio MCP**.
 
 - **Live:** https://brasil.psyverse.fun
